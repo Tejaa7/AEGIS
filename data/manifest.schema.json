@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEGIS Media Manifest Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_id", "relative_path", "modality", "label", "split", "dataset_id", "source_id"],
+  "properties": {
+    "sample_id": { "type": "string", "minLength": 1 },
+    "relative_path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*\\.\\.).+$" },
+    "modality": { "enum": ["IMAGE", "VIDEO", "AUDIO"] },
+    "label": { "enum": ["REAL", "FAKE"] },
+    "split": { "enum": ["train", "validation", "test"] },
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "minLength": 1 },
+    "identity_id": { "type": "string" },
+    "manipulation_method": { "type": "string" },
+    "codec": { "type": "string" },
+    "duration_seconds": { "type": "number", "exclusiveMinimum": 0 },
+    "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" }
+  }
+}

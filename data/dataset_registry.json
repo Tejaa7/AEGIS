@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "datasets": [
+    {
+      "id": "faceforensics-plus-plus",
+      "modalities": ["IMAGE", "VIDEO"],
+      "status": "access-approval-required",
+      "access_url": "https://github.com/ondyari/FaceForensics",
+      "intended_use": "Initial facial-manipulation training and held-out evaluation.",
+      "licence_note": "Obtain and retain acceptance of the FaceForensics terms before download or use.",
+      "split_rule": "Keep all derivatives of an original source video/identity in one split."
+    },
+    {
+      "id": "dfdc-preview",
+      "modalities": ["VIDEO"],
+      "status": "account-and-terms-required",
+      "access_url": "https://ai.meta.com/datasets/dfdc/",
+      "intended_use": "Cross-dataset video robustness evaluation and limited initial training.",
+      "licence_note": "Use only through the provider's approved account and access workflow.",
+      "split_rule": "Keep actor/source identity and all manipulated derivatives together."
+    },
+    {
+      "id": "asvspoof",
+      "modalities": ["AUDIO"],
+      "status": "protocol-and-access-review-required",
+      "access_url": "https://www.asvspoof.org/",
+      "intended_use": "Audio deepfake/spoof detection with challenge-defined protocols.",
+      "licence_note": "Use the selected edition's official protocol, access conditions, and citation requirements.",
+      "split_rule": "Preserve official partitions; never mix a speaker, utterance family, or attack system across splits."
+    }
+  ]
+}
