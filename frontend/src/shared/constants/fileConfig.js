@@ -68,11 +68,8 @@ export const MEDIA_CATEGORIES = Object.freeze({
 
 export const ANALYZE_TIMEOUT_MS = 120000;
 
-export const ACCEPT_ATTRIBUTE = [
-  ...ALLOWED_IMAGE_EXTENSIONS,
-  ...ALLOWED_VIDEO_EXTENSIONS,
-  ...ALLOWED_AUDIO_EXTENSIONS,
-].join(",");
+// The browser UI currently has a trained model only for images.
+export const ACCEPT_ATTRIBUTE = ALLOWED_IMAGE_EXTENSIONS.join(",");
 
 export const MAX_SIZE_BY_CATEGORY = Object.freeze({
   [MEDIA_CATEGORIES.IMAGE]: MAX_IMAGE_SIZE,

@@ -1,0 +1,7 @@
+{
+  "checkpoint": "models/image/EfficientNet-B0/baseline_8020.pth",
+  "images": 1934,
+  "accuracy": 0.6297828335056876,
+  "balanced_accuracy": 0.6450980392156862,
+  "roc_auc": 0.6969807153630683
+}

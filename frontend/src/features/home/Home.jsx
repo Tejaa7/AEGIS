@@ -12,7 +12,7 @@ function Home() {
           Analyze Your Media
         </h1>
         <p className="page-lead">
-          Upload one local image, video, or audio file.
+          Upload one local JPG, PNG, or WEBP image for analysis.
         </p>
         <MediaUploader />
       </main>

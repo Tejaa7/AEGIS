@@ -54,6 +54,15 @@ function MediaUploader() {
       return;
     }
 
+    if (validation.category !== "IMAGE") {
+      setFile(null);
+      setCategory(null);
+      setStatus(STATUS.IDLE);
+      setError("The current trained model analyzes images only. Choose a JPG, PNG, or WEBP image.");
+      resetInputValue();
+      return;
+    }
+
     setFile(nextFile);
     setCategory(validation.category);
     setStatus(STATUS.READY);
@@ -153,11 +162,7 @@ function MediaUploader() {
       setStatus(STATUS.READY);
       setProgress(100);
       setResult(analysis);
-      setSuccessMessage(
-        analysis.isMock
-          ? "Mock upload completed. No real detection result is available."
-          : "Media analysis completed."
-      );
+      setSuccessMessage("Media analysis completed.");
     } catch (err) {
       if (err?.code === "ABORTED") {
         setStatus(file ? STATUS.READY : STATUS.IDLE);

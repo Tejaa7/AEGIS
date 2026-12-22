@@ -28,7 +28,13 @@ class Settings:
         max_audio = int(os.getenv("AEGIS_MAX_AUDIO_BYTES", str(50 * 1024 * 1024)))
         max_video = int(os.getenv("AEGIS_MAX_VIDEO_BYTES", str(200 * 1024 * 1024)))
         return cls(
-            allowed_origins=_parse_origins(os.getenv("AEGIS_ALLOWED_ORIGINS", "http://localhost:5173")),
+            # Vite is commonly opened as either localhost or 127.0.0.1 in local development.
+            allowed_origins=_parse_origins(
+                os.getenv(
+                    "AEGIS_ALLOWED_ORIGINS",
+                    "http://localhost:5173,http://127.0.0.1:5173",
+                )
+            ),
             max_image_bytes=max_image,
             max_audio_bytes=max_audio,
             max_video_bytes=max_video,

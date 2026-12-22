@@ -79,7 +79,6 @@ function sanitizeResult(payload) {
     prediction,
     confidence,
     modality,
-    isMock: payload.isMock === true,
   };
 }
 
@@ -92,11 +91,6 @@ function sanitizeResult(payload) {
  */
 export function analyzeMedia(file, options = {}) {
   const { onProgress, signal } = options;
-  const useMock = import.meta.env.VITE_USE_MOCK_API === "true";
-
-  if (useMock) {
-    return runMockAnalyze(file, { onProgress, signal });
-  }
 
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}/api/analyze`;
@@ -217,38 +211,5 @@ export function analyzeMedia(file, options = {}) {
 
     xhr.open("POST", url);
     xhr.send(formData);
-  });
-}
-
-async function runMockAnalyze(file, { onProgress, signal }) {
-  const steps = [12, 28, 47, 63, 81, 100];
-
-  for (const percent of steps) {
-    if (signal?.aborted) {
-      throw createApiError("ABORTED", "Upload was cancelled.");
-    }
-    await delay(180);
-    if (onProgress) {
-      onProgress(percent);
-    }
-  }
-
-  await delay(400);
-
-  if (signal?.aborted) {
-    throw createApiError("ABORTED", "Upload was cancelled.");
-  }
-
-  return {
-    prediction: "UNAVAILABLE",
-    confidence: 0,
-    modality: "UNKNOWN",
-    isMock: true,
-  };
-}
-
-function delay(ms) {
-  return new Promise((resolve) => {
-    window.setTimeout(resolve, ms);
   });
 }

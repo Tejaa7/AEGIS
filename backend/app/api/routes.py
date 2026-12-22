@@ -6,11 +6,17 @@ from pathlib import Path
 
 from fastapi import APIRouter, File, Request, UploadFile
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.core.config import settings
 from app.schemas.responses import AnalysisUnavailableResponse, ErrorResponse, HealthResponse
 from app.services.file_validation import UploadValidationError, rule_for
-from app.services.media_processing import model_service, write_validated_upload
+from app.services.media_processing import (
+    InvalidImageError,
+    ModelUnavailableError,
+    model_service,
+    write_validated_upload,
+)
 
 router = APIRouter(prefix="/api")
 
@@ -21,7 +27,7 @@ def error_response(error: UploadValidationError) -> JSONResponse:
 
 @router.get("/health", response_model=HealthResponse)
 async def health() -> HealthResponse:
-    return HealthResponse()
+    return HealthResponse(analysis_available=model_service.available)
 
 
 @router.post("/analyze")
@@ -38,9 +44,17 @@ async def analyze(request: Request, media: UploadFile = File(...)):
         return error_response(error)
 
     try:
-        result = await model_service.analyze(temp_path, validated)
+        result = await run_in_threadpool(model_service.analyze, temp_path, validated)
         if result is not None:
             return result
+        unavailable = AnalysisUnavailableResponse(modality=validated.modality)
+        return JSONResponse(status_code=503, content=unavailable.model_dump())
+    except InvalidImageError as error:
+        return JSONResponse(
+            status_code=400,
+            content=ErrorResponse(code="INVALID_IMAGE", detail=str(error)).model_dump(),
+        )
+    except ModelUnavailableError:
         unavailable = AnalysisUnavailableResponse(modality=validated.modality)
         return JSONResponse(status_code=503, content=unavailable.model_dump())
     finally:

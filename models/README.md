@@ -1,22 +1,14 @@
-# AEGIS model preparation
+# Model artifacts
 
-No trained models or checkpoints are included in this repository.
+The image API loads `image/EfficientNet-B0/best_model.pth` from this directory.
+That checkpoint is local and ignored by Git because model files are large. A
+fresh checkout must train or copy a compatible checkpoint into that path before
+image analysis is available.
 
-## Planned modality boundaries
+The expected checkpoint is produced by `scripts/training/train_image.py` and
+contains an EfficientNet-B0 `model_state_dict`, `class_names` set to
+`["FAKE", "REAL"]`, and an `image_size` value. Inference uses the same resize
+and ImageNet normalization as evaluation in the training script.
 
-- `models/image/`: EfficientNet-B0 image detector.
-- `models/video/`: EfficientNet-B0 frame encoder plus Temporal Transformer video detector.
-- `models/audio/`: ResNet-18 spectrogram-based audio detector.
-- `models/inference/`: future adapters consumed by `backend/app/services/media_processing.py`.
-
-## Training gate
-
-Do not begin training until all of the following are complete:
-
-1. Dataset licences and provenance are recorded in local dataset cards.
-2. Each dataset manifest passes `scripts/validate_dataset_manifest.py`.
-3. Split policy blocks source/identity/derivative leakage.
-4. Preprocessing parameters and baseline metrics are approved and versioned.
-5. Compute, checkpoint storage, privacy, and experiment-tracking policies are chosen.
-
-When real inference is implemented, it must return predictions only from a loaded, evaluated model. It must not fall back to heuristic, random, or hardcoded `REAL`/`FAKE` values.
+Video and audio model directories are placeholders. Their model adapters and
+training pipelines are not connected to the API.

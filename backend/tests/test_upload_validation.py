@@ -14,13 +14,22 @@ def upload(client, filename, content, content_type):
     return client.post("/api/analyze", files={"media": (filename, content, content_type)})
 
 
-def test_valid_media_is_accepted_then_reports_models_unavailable(client):
+def test_valid_image_returns_model_prediction(client, monkeypatch):
+    monkeypatch.setattr(
+        routes.model_service,
+        "analyze",
+        lambda _path, _media: {
+            "prediction": "FAKE",
+            "confidence": 0.9,
+            "modality": "IMAGE",
+        },
+    )
     response = upload(client, "sample.jpg", JPEG, "image/jpeg")
 
-    assert response.status_code == 503
+    assert response.status_code == 200
     assert response.json() == {
-        "code": "ANALYSIS_UNAVAILABLE",
-        "detail": "The analysis pipeline is not available yet. Please try again later.",
+        "prediction": "FAKE",
+        "confidence": 0.9,
         "modality": "IMAGE",
     }
 
@@ -67,17 +76,18 @@ def test_oversized_file_is_rejected_during_chunked_copy(client, monkeypatch):
 def test_file_at_the_exact_limit_is_not_rejected_for_size(client, monkeypatch):
     exact_limit_settings = Settings(("http://localhost:5173",), 8, 50, 200, 1024, 4)
     monkeypatch.setattr(routes, "settings", exact_limit_settings)
+    monkeypatch.setattr(routes.model_service, "analyze", lambda _path, _media: None)
 
     response = upload(client, "exact.jpg", b"\xff\xd8\xff" + b"12345", "image/jpeg")
 
-    # It passes the byte-limit gate and reaches the intentionally unavailable model boundary.
+    # It passes the byte-limit gate and reaches the intentionally unsupported test modality result.
     assert response.status_code == 503
 
 
 def test_original_filename_is_not_used_as_storage_path_and_temp_is_removed(client, monkeypatch):
     observed_path = None
 
-    async def inspect_then_return_none(temp_path, media):
+    def inspect_then_return_none(temp_path, media):
         nonlocal observed_path
         observed_path = temp_path
         assert temp_path.exists()
