@@ -31,8 +31,9 @@ npm run dev -- --host 127.0.0.1
 Open the URL Vite prints, usually `http://127.0.0.1:5173/`. The frontend uses
 `frontend/.env` for `VITE_API_BASE_URL`; restart Vite after changing it.
 
-Image inference requires `models/image/EfficientNet-B0/best_model.pth`. Model
-files are ignored by Git and must be trained or copied locally. See
+Image inference uses the included checkpoint at
+`models/image/EfficientNet-B0/best_model.pth`. Training datasets stay local and
+are needed only to retrain the model. See
 [`backend/README.md`](backend/README.md) for API and model details.
 
 ## Train the image model

@@ -1,9 +1,9 @@
 # AEGIS model artifacts
 
-The current image API loads the local EfficientNet-B0 checkpoint from
-`models/image/EfficientNet-B0/best_model.pth`. Model checkpoints are ignored by
-Git because they are large binary artifacts. A fresh checkout must train or
-copy a compatible checkpoint into that path before image analysis is available.
+The current image API loads the versioned EfficientNet-B0 checkpoint from
+`models/image/EfficientNet-B0/best_model.pth`. The version-1 image checkpoint is
+included in Git, so a fresh checkout can run image inference after installing
+the backend dependencies. Other model checkpoints remain ignored by Git.
 
 ## Image model
 

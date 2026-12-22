@@ -13,6 +13,7 @@ models/**/*.pt
 models/**/*.pth
 models/**/*.onnx
 models/**/*.ckpt
+!models/image/EfficientNet-B0/best_model.pth
 dataset/image/*
 !dataset/image/.gitkeep
 dataset/video/*
